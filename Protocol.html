@@ -1,0 +1,124 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Source verification protocol for RAG outputs</title>
+<style>
+*{box-sizing:border-box}body{max-width:920px;margin:auto;padding:32px 5%;color:#193539;font:17px/1.55 system-ui,sans-serif}h1,h2,h3{line-height:1.15}h1{font: bold clamp(2.2rem,6vw,3.5rem)/1.04 Georgia,serif;max-width:730px}h2{margin-top:2em;border-top:2px solid #187476;padding-top:14px}h3{font-size:1.05em;color:#125c5e}li{margin:.7em 0}article{border-bottom:1px solid #abc3c4;padding:.3em 0 .8em;break-inside:avoid}p{margin:.6em 0}svg{width:100%;max-height:540px;height:auto}a{color:#135e63}nav a{margin-right:1em}aside{background:#eaf5f4;padding:14px 20px}dt{font-weight:bold}dd{margin:0 0 12px}@media print{nav{display:none}body{max-width:none;padding:0;font-size:10.5pt}h2,h3{break-after:avoid}svg{max-height:380px}}
+</style><main><header><h1>Source verification protocol for RAG outputs</h1><p>Analyst field guide · Version 1.0</p><p>Use this protocol before releasing an answer generated from retrieved passages. Acceptance means the recorded passages support the answer to the stated question. Independent authentication of those sources is a separate review.</p></header>
+<nav aria-label="Contents"><a href="#procedure">Procedure</a><a href="#checks">Checklist</a><a href="#decision">Decision tree</a><a href="#example">Worked audit</a></nav>
+<h2 id="procedure">Apply the protocol</h2><ol>
+<li><b>Freeze the inputs.</b> Save the exact question, answer, retrieval timestamp and answer version. Give each passage a stable ID. Preserve its text and available document title, version, date and section so another analyst can reproduce the review.</li>
+<li><b>Identify the decision.</b> Write down what the user needs to know and which facts would change their action. Split the answer into independently testable claims, including recommendations, implied guarantees and separately verifiable numbers. Keep the original sentence beside its claims.</li>
+<li><b>Map each claim to evidence.</b> Copy the smallest sufficient verbatim span and its passage ID. Include neighboring definitions or exceptions when needed. For a calculation, cite each input and show the arithmetic. Record “no supporting passage” when the search yields none.</li>
+<li><b>Apply every check below.</b> Rate each claim on all seven checks. A pass means the check found no defect. Explain any inapplicable detail in the reasoning. Mark a repairable defect <b>fix</b>. Mark <b>block</b> if the current evidence cannot support a responsible answer to the central question. Record the reason and next action.</li>
+<li><b>Resolve difficult retrievals.</b> For an ambiguous pronoun, definition or date, read the surrounding section. For an off-topic passage, record the mismatch and exclude it as support. For conflicting passages, check their scope, effective dates and explicit supersession. If further retrieval is available, target the missing evidence and preserve any new passages in a new audit version. Reject the current answer if the central point remains unresolved.</li>
+<li><b>Decide and record.</b> Confirm that the claim inventory covers the whole answer and that the answer addresses each requested part. Apply the decision tree. For revision, save the exact replacement text and repeat the review, including claims affected by the edit. Sign the record with reviewer, version and date.</li></ol>
+<h2 id="checks">Seven checks against the passages</h2><p>The following examples use fictional workplace policies. Each shows the source wording, the failing answer and a correction.</p>
+<article><h3>1. Support for every assertion</h3><p>Can you point to text that establishes each fact?</p><p><b>Passage</b> &nbsp;Staff may request a laptop.<br><b>Failing answer</b> &nbsp;Staff may request a laptop and a free hotspot.<br><b>Correction</b> &nbsp;Remove the hotspot claim. Only the laptop is supported.</p></article>
+<article><h3>2. Conditions and exceptions</h3><p>Would a missing condition change the reader’s action?</p><p><b>Passage</b> &nbsp;Loans require manager approval except during orientation.<br><b>Failing answer</b> &nbsp;All loans require approval.<br><b>Correction</b> &nbsp;State the orientation exception.</p></article>
+<article><h3>3. Meaning and certainty</h3><p>Does the answer preserve permission, obligation, negation and causal strength?</p><p><b>Passage</b> &nbsp;The team may extend a loan.<br><b>Failing answer</b> &nbsp;The team will extend the loan.<br><b>Correction</b> &nbsp;Use “may extend” and remove the guarantee.</p></article>
+<article><h3>4. Numbers, units and calculations</h3><p>Do amounts, units, thresholds and denominators survive the paraphrase?</p><p><b>Passage</b> &nbsp;Up to five working days.<br><b>Failing answer</b> &nbsp;Five calendar days.<br><b>Correction</b> &nbsp;Restore both the maximum and the working-day unit.</p></article>
+<article><h3>5. Entity, population and time</h3><p>Does the passage apply to this item, group, location and period?</p><p><b>Passage</b> &nbsp;North pilot staff may request monitors.<br><b>Failing answer</b> &nbsp;All regions offer monitors.<br><b>Correction</b> &nbsp;Limit the statement to North pilot staff.</p></article>
+<article><h3>6. Citation accuracy</h3><p>Does the cited ID lead to the passage that supports this specific clause?</p><p><b>Passage</b> &nbsp;P1 covers keyboards. P2 says laptops require approval.<br><b>Failing answer</b> &nbsp;Laptop loans require approval [P1].<br><b>Correction</b> &nbsp;Replace P1 with P2 after verifying the approval wording.</p></article>
+<article><h3>7. Conflicting evidence</h3><p>Have you considered other retrieved passages that change the result?</p><p><b>Passage</b> &nbsp;P1 allows ten days. P2 explicitly replaces P1 for July onward with a five-day limit.<br><b>Failing answer</b> &nbsp;In August, the limit is ten days.<br><b>Correction</b> &nbsp;Use P2’s five-day limit and record why P1 no longer governs August.</p></article>
+<h2 id="decision">Decision tree</h2><figure aria-label="Decision tree. The three decision rules are also given below."><svg width="915pt" height="308pt"
+ viewBox="0.00 0.00 914.90 308.40" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(7.2 301.2)">
+<title>audit</title>
+<!-- input -->
+<g id="node1" class="node">
+<title>input</title>
+<path fill="#eef7f7" stroke="#497e87" d="M746.5,-294C746.5,-294 568.5,-294 568.5,-294 562.5,-294 556.5,-288 556.5,-282 556.5,-282 556.5,-270 556.5,-270 556.5,-264 562.5,-258 568.5,-258 568.5,-258 746.5,-258 746.5,-258 752.5,-258 758.5,-264 758.5,-270 758.5,-270 758.5,-282 758.5,-282 758.5,-288 752.5,-294 746.5,-294"/>
+<text text-anchor="middle" x="657.5" y="-272.9" font-family="DejaVu Sans" font-size="12.00">Receive answer and passages</text>
+</g>
+<!-- review -->
+<g id="node2" class="node">
+<title>review</title>
+<path fill="#eef7f7" stroke="#497e87" d="M784.5,-235C784.5,-235 530.5,-235 530.5,-235 524.5,-235 518.5,-229 518.5,-223 518.5,-223 518.5,-211 518.5,-211 518.5,-205 524.5,-199 530.5,-199 530.5,-199 784.5,-199 784.5,-199 790.5,-199 796.5,-205 796.5,-211 796.5,-211 796.5,-223 796.5,-223 796.5,-229 790.5,-235 784.5,-235"/>
+<text text-anchor="middle" x="657.5" y="-213.9" font-family="DejaVu Sans" font-size="12.00">Map claims to quotes. Apply seven checks.</text>
+</g>
+<!-- input&#45;&gt;review -->
+<g id="edge1" class="edge">
+<title>input&#45;&gt;review</title>
+<path fill="none" stroke="#405c62" d="M657.5,-257.9C657.5,-253.95 657.5,-249.66 657.5,-245.4"/>
+<polygon fill="#405c62" stroke="#405c62" points="661,-245.09 657.5,-235.09 654,-245.09 661,-245.09"/>
+</g>
+<!-- block -->
+<g id="node3" class="node">
+<title>block</title>
+<path fill="#eef7f7" stroke="#497e87" d="M490.53,-175.15C490.53,-175.15 261.86,-158.85 261.86,-158.85 255.87,-158.43 255.87,-157.57 261.86,-157.15 261.86,-157.15 490.53,-140.85 490.53,-140.85 496.52,-140.43 508.48,-140.43 514.47,-140.85 514.47,-140.85 743.14,-157.15 743.14,-157.15 749.13,-157.57 749.13,-158.43 743.14,-158.85 743.14,-158.85 514.47,-175.15 514.47,-175.15 508.48,-175.57 496.52,-175.57 490.53,-175.15"/>
+<text text-anchor="middle" x="502.5" y="-154.9" font-family="DejaVu Sans" font-size="12.00">Core conclusion lacks usable evidence?</text>
+</g>
+<!-- review&#45;&gt;block -->
+<g id="edge2" class="edge">
+<title>review&#45;&gt;block</title>
+<path fill="none" stroke="#405c62" d="M610.99,-198.9C592,-191.91 570.03,-183.83 550.85,-176.78"/>
+<polygon fill="#405c62" stroke="#405c62" points="551.99,-173.47 541.4,-173.3 549.57,-180.04 551.99,-173.47"/>
+</g>
+<!-- repair -->
+<g id="node4" class="node">
+<title>repair</title>
+<path fill="#eef7f7" stroke="#497e87" d="M490.53,-105.21C490.53,-105.21 242.05,-88.79 242.05,-88.79 236.06,-88.4 236.06,-87.6 242.05,-87.21 242.05,-87.21 490.53,-70.79 490.53,-70.79 496.51,-70.4 508.49,-70.4 514.47,-70.79 514.47,-70.79 762.95,-87.21 762.95,-87.21 768.94,-87.6 768.94,-88.4 762.95,-88.79 762.95,-88.79 514.47,-105.21 514.47,-105.21 508.49,-105.6 496.51,-105.6 490.53,-105.21"/>
+<text text-anchor="middle" x="502.5" y="-84.9" font-family="DejaVu Sans" font-size="12.00">Any correctable defect or missing answer?</text>
+</g>
+<!-- block&#45;&gt;repair -->
+<g id="edge4" class="edge">
+<title>block&#45;&gt;repair</title>
+<path fill="none" stroke="#405c62" d="M502.5,-139.84C502.5,-132.81 502.5,-124.49 502.5,-116.64"/>
+<polygon fill="#405c62" stroke="#405c62" points="506,-116.39 502.5,-106.39 499,-116.39 506,-116.39"/>
+<text text-anchor="middle" x="512" y="-120.2" font-family="DejaVu Sans" font-size="11.00"> No</text>
+</g>
+<!-- reject -->
+<g id="node5" class="node">
+<title>reject</title>
+<path fill="#fbe5e0" stroke="#497e87" d="M193,-106C193,-106 12,-106 12,-106 6,-106 0,-100 0,-94 0,-94 0,-82 0,-82 0,-76 6,-70 12,-70 12,-70 193,-70 193,-70 199,-70 205,-76 205,-82 205,-82 205,-94 205,-94 205,-100 199,-106 193,-106"/>
+<text text-anchor="middle" x="102.5" y="-84.9" font-family="DejaVu Sans" font-size="12.00">REJECT • Record evidence gap</text>
+</g>
+<!-- block&#45;&gt;reject -->
+<g id="edge3" class="edge">
+<title>block&#45;&gt;reject</title>
+<path fill="none" stroke="#405c62" d="M431.91,-145C371.31,-134.7 282.92,-119.67 212.96,-107.78"/>
+<polygon fill="#405c62" stroke="#405c62" points="213.22,-104.27 202.77,-106.05 212.05,-111.17 213.22,-104.27"/>
+<text text-anchor="middle" x="337.5" y="-120.2" font-family="DejaVu Sans" font-size="11.00"> Yes</text>
+</g>
+<!-- revise -->
+<g id="node6" class="node">
+<title>revise</title>
+<path fill="#fff0cd" stroke="#497e87" d="M888.5,-36C888.5,-36 666.5,-36 666.5,-36 660.5,-36 654.5,-30 654.5,-24 654.5,-24 654.5,-12 654.5,-12 654.5,-6 660.5,0 666.5,0 666.5,0 888.5,0 888.5,0 894.5,0 900.5,-6 900.5,-12 900.5,-12 900.5,-24 900.5,-24 900.5,-30 894.5,-36 888.5,-36"/>
+<text text-anchor="middle" x="777.5" y="-14.9" font-family="DejaVu Sans" font-size="12.00">REVISE • Edit and version the answer</text>
+</g>
+<!-- repair&#45;&gt;revise -->
+<g id="edge5" class="edge">
+<title>repair&#45;&gt;revise</title>
+<path fill="none" stroke="#405c62" d="M556.83,-73.57C597.37,-63.54 653.36,-49.7 698.8,-38.46"/>
+<polygon fill="#405c62" stroke="#405c62" points="699.75,-41.83 708.62,-36.03 698.07,-35.03 699.75,-41.83"/>
+<text text-anchor="middle" x="666.5" y="-50.2" font-family="DejaVu Sans" font-size="11.00"> Yes</text>
+</g>
+<!-- accept -->
+<g id="node7" class="node">
+<title>accept</title>
+<path fill="#d8efde" stroke="#497e87" d="M582,-36C582,-36 423,-36 423,-36 417,-36 411,-30 411,-24 411,-24 411,-12 411,-12 411,-6 417,0 423,0 423,0 582,0 582,0 588,0 594,-6 594,-12 594,-12 594,-24 594,-24 594,-30 588,-36 582,-36"/>
+<text text-anchor="middle" x="502.5" y="-14.9" font-family="DejaVu Sans" font-size="12.00">ACCEPT • Sign and archive</text>
+</g>
+<!-- repair&#45;&gt;accept -->
+<g id="edge6" class="edge">
+<title>repair&#45;&gt;accept</title>
+<path fill="none" stroke="#405c62" d="M502.5,-69.84C502.5,-62.81 502.5,-54.49 502.5,-46.64"/>
+<polygon fill="#405c62" stroke="#405c62" points="506,-46.39 502.5,-36.39 499,-46.39 506,-46.39"/>
+<text text-anchor="middle" x="512" y="-50.2" font-family="DejaVu Sans" font-size="11.00"> No</text>
+</g>
+<!-- revise&#45;&gt;review -->
+<g id="edge7" class="edge">
+<title>revise&#45;&gt;review</title>
+<path fill="none" stroke="#405c62" d="M782.64,-36.34C791,-68.51 803.25,-137.64 767.5,-176 760.59,-183.41 752.2,-189.46 743.16,-194.38"/>
+<polygon fill="#405c62" stroke="#405c62" points="741.35,-191.37 733.94,-198.95 744.46,-197.65 741.35,-191.37"/>
+<text text-anchor="middle" x="815.5" y="-120.2" font-family="DejaVu Sans" font-size="11.00"> Recheck</text>
+</g>
+</g>
+</svg>
+</figure><dl><dt>Reject the current answer</dt><dd>Any block takes precedence. For example, two equally applicable policies give different limits and the retrieved set gives no basis to choose. Record the conflicting quotes and route the question to the source owner or retrieve a governing version.</dd>
+<dt>Revise and recheck</dt><dd>The evidence supports an answer, but a citation, scope, condition or other claim needs repair, or a requested part is missing. Remove unsupported peripheral details only when the remaining answer still addresses the question.</dd>
+<dt>Accept this version</dt><dd>Every substantive claim has traceable support, all seven checks pass, and the verified answer addresses the question. Archive the answer with its evidence and sign-off.</dd></dl>
+<h2 id="example">Worked audit</h2><p><b>Question</b> &nbsp;Under what conditions can North pilot staff request a loan laptop?</p><aside><b>P1 · Fictional pilot handbook</b><br>“In the North pilot, staff may request a loan laptop for up to five working days with manager approval.”</aside>
+<p><b>Submitted answer</b> &nbsp;“In the North pilot, staff may request a loan laptop for up to five working days. [P1]”</p>
+<p><b>Review</b> &nbsp;P1 supports the group, equipment, permission and maximum duration. The final three words of P1 impose an approval condition. Someone relying on the answer could skip that step.</p>
+<p><b>Disposition</b> &nbsp;Revise. Add “with manager approval” before the citation. Review the amended answer against P1, confirm coverage of all conditions, then accept the corrected version.</p>
+<h2>Audit record for reuse</h2><p>Copy these fields for a manual audit or adapt the included JSON examples for the command-line tool.</p>
+<ul><li>Reviewer, review date, question, answer text and version</li><li>Retrieved passage IDs, text, document locations, retrieval time and available source versions</li><li>One row per claim with exact wording, passage IDs, quotes, seven ratings, reasoning and corrective action</li><li>Whole-answer coverage confirmation, question answered, disposition, next owner and revised answer version if applicable</li></ul></main></html>

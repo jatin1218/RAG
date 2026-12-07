@@ -1,0 +1,33 @@
+{
+  "question": "Under what conditions can North pilot staff request a loan laptop?",
+  "answer": "In the North pilot, staff may request a loan laptop for up to five working days. [P1]",
+  "reviewer": "Demo analyst",
+  "version": "1",
+  "passages": {
+    "P1": "In the North pilot, staff may request a loan laptop for up to five working days with manager approval."
+  },
+  "coverage_confirmed": true,
+  "question_answered": false,
+  "claims": [
+    {
+      "text": "In the North pilot, staff may request a loan laptop for up to five working days. [P1]",
+      "checks": {
+        "support": "pass",
+        "context": "fix",
+        "meaning": "pass",
+        "figures": "pass",
+        "scope": "pass",
+        "citation": "pass",
+        "conflicts": "pass"
+      },
+      "reason": "The omitted approval condition changes what staff must do.",
+      "action": "Add 'with manager approval' and audit the revised version.",
+      "evidence": [
+        {
+          "source": "P1",
+          "quote": "In the North pilot, staff may request a loan laptop for up to five working days with manager approval."
+        }
+      ]
+    }
+  ]
+}

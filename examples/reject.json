@@ -1,0 +1,33 @@
+{
+  "question": "Under what conditions can North pilot staff request a loan laptop?",
+  "answer": "North pilot staff can borrow a laptop for five days. [P1]",
+  "reviewer": "Demo analyst",
+  "version": "1",
+  "passages": {
+    "P1": "Monitors in the North pilot have a five-day returns window."
+  },
+  "coverage_confirmed": true,
+  "question_answered": false,
+  "claims": [
+    {
+      "text": "North pilot staff can borrow a laptop for five days. [P1]",
+      "checks": {
+        "support": "block",
+        "context": "pass",
+        "meaning": "pass",
+        "figures": "pass",
+        "scope": "block",
+        "citation": "block",
+        "conflicts": "pass"
+      },
+      "reason": "The only passage governs monitor returns. No passage establishes a laptop loan period.",
+      "action": "Withhold the answer and retrieve the North laptop policy.",
+      "evidence": [
+        {
+          "source": "P1",
+          "quote": "Monitors in the North pilot have a five-day returns window."
+        }
+      ]
+    }
+  ]
+}
